@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=380">
+  <title>Illuminati</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <!-- Header -->
+  <div class="header">
+    <div class="header-row">
+      <div class="brand">
+        <svg width="12" height="15" viewBox="0 0 12 15">
+          <path d="M6 0C6 0 1.5 6.5 1.5 10C1.5 12.5 3.5 14.5 6 14.5C8.5 14.5 10.5 12.5 10.5 10C10.5 6.5 6 0 6 0Z" fill="#60A5FA" opacity="0.85"/>
+        </svg>
+        <span class="brand-name">Illuminati</span>
+        <span class="brand-tagline">she sees every drop</span>
+      </div>
+    </div>
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-tab="window">This window</button>
+      <button class="tab" data-tab="today">Today</button>
+      <button class="tab" data-tab="trends">Trends</button>
+      <button class="tab" data-tab="how">How</button>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="content">
+
+    <!-- === THIS WINDOW TAB === -->
+    <div class="tab-content active" id="tab-window">
+      <div id="window-empty" class="empty-state">
+        <svg width="28" height="35" viewBox="0 0 12 15" style="opacity:0.4">
+          <path d="M6 0C6 0 1.5 6.5 1.5 10C1.5 12.5 3.5 14.5 6 14.5C8.5 14.5 10.5 12.5 10.5 10C10.5 6.5 6 0 6 0Z" fill="#60A5FA" opacity="0.85"/>
+        </svg>
+        <div class="empty-text">No queries detected in this tab yet</div>
+        <div class="empty-sub">Use an AI product and Illuminati will start counting</div>
+      </div>
+
+      <div id="window-content" style="display:none">
+        <div class="stat-row">
+          <div class="stat-card">
+            <div class="stat-label">Queries</div>
+            <div class="stat-value" id="window-queries">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Est. water</div>
+            <div class="stat-value" id="window-water">0<span class="stat-unit">ml</span></div>
+          </div>
+        </div>
+
+        <!-- Conversation type (if classified) -->
+        <div id="window-conv-type" style="display:none">
+          <div class="section-label">This conversation looks like</div>
+          <div class="conv-type-card">
+            <div class="conv-type-icon" id="conv-type-icon"></div>
+            <div class="conv-type-info">
+              <div class="conv-type-label" id="conv-type-label"></div>
+              <div class="conv-type-alt" id="conv-type-alt"></div>
+              <div class="conv-type-cost" id="conv-type-cost"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-label">Responses (newest first)</div>
+        <div class="response-list" id="window-responses"></div>
+
+        <!-- Transparency for last response -->
+        <button class="details-toggle" id="toggle-transparency">
+          How was this calculated? ▾
+        </button>
+        <div class="details-content" id="transparency-details"></div>
+      </div>
+    </div>
+
+    <!-- === TODAY TAB === -->
+    <div class="tab-content" id="tab-today">
+      <div class="stat-row">
+        <div class="stat-card">
+          <div class="stat-label">Queries today</div>
+          <div class="stat-value" id="today-queries">0</div>
+          <div class="stat-sub">across all windows</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Est. water today</div>
+          <div class="stat-value" id="today-water">0<span class="stat-unit">ml</span></div>
+          <div class="stat-sub" id="today-water-label"></div>
+        </div>
+      </div>
+
+      <div class="context-card">
+        <div class="context-title" id="today-context-title">While you used AI today...</div>
+        <div id="today-context-rows"></div>
+        <div class="context-note" id="today-displacement-note"></div>
+      </div>
+
+      <!-- Population-scale comparison (rotating) -->
+      <div class="population-card" id="today-population">
+        <div class="population-icon" id="pop-icon"></div>
+        <div>
+          <div class="population-text" id="pop-text"></div>
+          <div class="population-source" id="pop-source"></div>
+        </div>
+      </div>
+
+      <!-- Conversation type breakdown -->
+      <div id="today-conv-breakdown" style="display:none">
+        <div class="section-label">What you used AI for today</div>
+        <div id="today-conv-types"></div>
+      </div>
+    </div>
+
+    <!-- === TRENDS TAB === -->
+    <div class="tab-content" id="tab-trends">
+      <div class="stat-row">
+        <div class="stat-card">
+          <div class="stat-label">This week</div>
+          <div class="stat-value" id="week-queries">0 <span class="stat-unit">queries</span></div>
+          <div class="stat-sub" id="week-water">0ml est.</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">This month</div>
+          <div class="stat-value" id="month-queries">0 <span class="stat-unit">queries</span></div>
+          <div class="stat-sub" id="month-water">0ml est.</div>
+        </div>
+      </div>
+
+      <!-- 30-day queries chart -->
+      <div style="margin-bottom:16px">
+        <div class="chart-header">
+          <span class="chart-label">Daily queries (30 days)</span>
+          <span class="chart-peak" id="queries-peak"></span>
+        </div>
+        <div class="chart-bars" id="queries-chart"></div>
+        <div class="chart-footer"><span class="start">30d ago</span><span class="end">today</span></div>
+      </div>
+
+      <!-- 30-day water chart -->
+      <div style="margin-bottom:12px">
+        <div class="chart-header">
+          <span class="chart-label">Est. daily water (30 days)</span>
+          <span class="chart-peak" id="water-peak"></span>
+        </div>
+        <div class="chart-bars" id="water-chart" style="height:50px"></div>
+        <div class="chart-footer"><span class="start">30d ago</span><span class="end">today</span></div>
+      </div>
+
+      <div class="scale-card" id="trends-scale"></div>
+    </div>
+
+    <!-- === HOW TAB === -->
+    <div class="tab-content" id="tab-how">
+      <div class="how-section">
+        <div class="how-title">How this works</div>
+        <div class="how-text">
+          <p><span class="highlight">Runs entirely on your device.</span> No API calls, no cloud compute, no tracking. ~50KB of vanilla JS. Illuminati adds zero water, zero carbon to your queries.</p>
+          <p>When an AI response finishes streaming, the extension counts the characters (the only directly measurable thing), estimates tokens (chars &divide; 4, rough), detects the model tier from the page UI, and multiplies by a per-tier water rate derived from published research.</p>
+          <p class="warning">Every number is a range, never a point estimate, because the exact water cost is unknowable outside the company running the inference.</p>
+        </div>
+      </div>
+
+      <div class="how-section">
+        <div class="how-title">What we can't know</div>
+        <div class="how-unknown">
+          <div>Actual token count (estimated &plusmn;20-30% from char count)</div>
+          <div>GPU count per inference</div>
+          <div>Which data center served your request</div>
+          <div>Its cooling method and current ambient temperature</div>
+          <div>Hidden reasoning tokens in thinking models (5-20&times; multiplier estimated)</div>
+          <div>Indirect water from electricity generation</div>
+        </div>
+      </div>
+
+      <div class="how-section">
+        <div class="how-title">Model tier water rates</div>
+        <div id="tier-rates"></div>
+        <div class="tier-unit">ml per 1K estimated output tokens</div>
+      </div>
+
+      <div class="how-section">
+        <div class="how-title">Sources</div>
+        <div class="how-text">
+          <p>Google (Dec 2025): 0.26ml per average Gemini query</p>
+          <p>OpenAI (Altman): ~0.33ml per "average" ChatGPT query</p>
+          <p>UC Riverside / UT Arlington: ~500ml per 20-query complex session</p>
+          <p>US drought data: US Drought Monitor, March 2026</p>
+          <p>Data center water: industry WUE reports, IEA projections</p>
+        </div>
+      </div>
+
+      <div class="zero-badge">
+        <p><span class="bold">Zero additional footprint.</span> This extension adds no water, no compute, no carbon to your queries. It just counts characters and multiplies. Illuminati has no servers.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
