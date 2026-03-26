@@ -1,5 +1,23 @@
 # 💧 Illuminati
 
+## Disclaimer & Attribution
+
+**This extension was built by [Claude](https://claude.ai) (Anthropic's AI assistant) in a Cowork session.**
+
+The repository owner did not write this code or README and **accepts no responsibility** for its accuracy, functionality, security, or any consequences of its use. This is an experimental project provided as-is, with no warranty of any kind.
+
+Water estimates are approximations based on publicly available research. They are not endorsed by Anthropic, Google, OpenAI, or any AI provider. Do not use them for scientific, regulatory, or commercial purposes.
+
+Use at your own risk.
+
+---
+
+## Contributing
+
+Issues and PRs welcome. The estimates will need updating as providers publish new WUE data. The DOM selectors in `shared/water-data.js` will drift as AI products update their frontends — if Illuminati stops detecting responses on a site, that's usually why.
+
+## About
+
 > *She sees every drop.*
 
 A browser extension that estimates the water cost of your AI conversations — silently, locally, with zero additional footprint.
@@ -73,24 +91,6 @@ Your individual query uses a few drops. But:
 - AI water demand is projected to **triple by 2028**
 
 Illuminati doesn't tell you to stop using AI. It just makes an invisible cost visible.
-
----
-
-## Disclaimer & Attribution
-
-**This extension was built by [Claude](https://claude.ai) (Anthropic's AI assistant) in a Cowork session.**
-
-The repository owner did not write this code and **accepts no responsibility** for its accuracy, functionality, security, or any consequences of its use. This is an experimental project provided as-is, with no warranty of any kind.
-
-Water estimates are approximations based on publicly available research. They are not endorsed by Anthropic, Google, OpenAI, or any AI provider. Do not use them for scientific, regulatory, or commercial purposes.
-
-Use at your own risk.
-
----
-
-## Contributing
-
-Issues and PRs welcome. The estimates will need updating as providers publish new WUE data. The DOM selectors in `shared/water-data.js` will drift as AI products update their frontends — if Illuminati stops detecting responses on a site, that's usually why.
 
 ---
 
